@@ -1,0 +1,19 @@
+{
+  "name": "@rs/vehicle-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vehicle service: vehicles, RC/Insurance/PUC upload, AI document verification, expiry cron",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch-path=src --watch-path=app.js --watch-path=server.js --watch-path=../../shared/src server.js",
+    "start": "node server.js",
+    "test": "jest"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 60000,
+    "setupFiles": [
+      "<rootDir>/tests/setupEnv.js"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@rs/user-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "User service: auth, profile, email/OTP verification, ID verification",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch-path=src --watch-path=app.js --watch-path=server.js --watch-path=../../shared/src server.js",
+    "start": "node server.js",
+    "test": "jest",
+    "seed:admin": "node scripts/seedAdmin.js"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 60000,
+    "setupFiles": [
+      "<rootDir>/tests/setupEnv.js"
+    ]
+  },
+  "dependencies": {
+    "@rs/shared": "^1.0.0",
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.12.3",
+    "zod": "^4.6.7"
+  }
+}
