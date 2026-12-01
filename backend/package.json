@@ -1,0 +1,30 @@
+{
+  "name": "ride-sharing-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-powered ride sharing platform - backend (API gateway + 5 microservices, npm workspaces)",
+  "workspaces": [
+    "shared",
+    "gateway",
+    "services/*"
+  ],
+  "scripts": {
+    "env:init": "node scripts/init-env.js",
+    "dev": "concurrently -n gateway,users,vehicles,rides,subs,incidents -c cyan,green,yellow,magenta,blue,red \"npm run dev -w gateway\" \"npm run dev -w services/user-service\" \"npm run dev -w services/vehicle-service\" \"npm run dev -w services/ride-service\" \"npm run dev -w services/subscription-service\" \"npm run dev -w services/incident-service\"",
+    "start": "concurrently -n gateway,users,vehicles,rides,subs,incidents -c cyan,green,yellow,magenta,blue,red \"npm start -w gateway\" \"npm start -w services/user-service\" \"npm start -w services/vehicle-service\" \"npm start -w services/ride-service\" \"npm start -w services/subscription-service\" \"npm start -w services/incident-service\"",
+    "test": "npm test --workspaces --if-present",
+    "seed:admin": "npm run seed:admin -w services/user-service",
+    "seed:demo": "node scripts/seed-demo.js",
+    "demo:files": "node scripts/demo-files.js",
+    "razorpay:sign": "npm run razorpay:sign -w services/subscription-service --"
+  },
+  "engines": {
+    "node": ">=22.15"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7",
+    "jest": "^30.5.2",
+    "mongodb-memory-server": "^11.4.0",
+    "supertest": "^7.3.2"
+  }
+}

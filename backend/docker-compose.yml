@@ -1,0 +1,81 @@
+# OPTIONAL. Without Docker, use a local MongoDB + "npm run dev" (see README).
+#
+# Run everything:        docker compose up --build
+# Run only MongoDB:      docker compose up -d mongo
+#
+# Run these commands inside backend/. Secrets come from backend/.env (run "npm run env:init" first).
+# Inside Docker, services reach each other by service name (http://user-service:5001).
+
+x-service-urls: &service-urls
+  MONGO_URL: mongodb://mongo:27017
+  USER_SERVICE_URL: http://user-service:5001
+  VEHICLE_SERVICE_URL: http://vehicle-service:5002
+  RIDE_SERVICE_URL: http://ride-service:5003
+  SUBSCRIPTION_SERVICE_URL: http://subscription-service:5004
+  INCIDENT_SERVICE_URL: http://incident-service:5005
+
+x-depends-on-mongo: &depends-on-mongo
+  mongo:
+    condition: service_healthy
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: rs-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  user-service:
+    build: { context: ., args: { SERVICE_PATH: services/user-service } }
+    env_file: .env
+    environment: *service-urls
+    ports: ["5001:5001"]
+    volumes: ["./uploads:/app/uploads", "./.cache:/app/.cache"]
+    depends_on: *depends-on-mongo
+
+  vehicle-service:
+    build: { context: ., args: { SERVICE_PATH: services/vehicle-service } }
+    env_file: .env
+    environment: *service-urls
+    ports: ["5002:5002"]
+    volumes: ["./uploads:/app/uploads", "./.cache:/app/.cache"]
+    depends_on: *depends-on-mongo
+
+  ride-service:
+    build: { context: ., args: { SERVICE_PATH: services/ride-service } }
+    env_file: .env
+    environment: *service-urls
+    ports: ["5003:5003"]
+    depends_on: *depends-on-mongo
+
+  subscription-service:
+    build: { context: ., args: { SERVICE_PATH: services/subscription-service } }
+    env_file: .env
+    environment: *service-urls
+    ports: ["5004:5004"]
+    depends_on: *depends-on-mongo
+
+  incident-service:
+    build: { context: ., args: { SERVICE_PATH: services/incident-service } }
+    env_file: .env
+    environment: *service-urls
+    ports: ["5005:5005"]
+    volumes: ["./uploads:/app/uploads"]
+    depends_on: *depends-on-mongo
+
+  gateway:
+    build: { context: ., args: { SERVICE_PATH: gateway } }
+    env_file: .env
+    environment: *service-urls
+    ports: ["5000:5000"]
+    depends_on: [user-service, vehicle-service, ride-service, subscription-service, incident-service]
+
+volumes:
+  mongo-data:

@@ -1,0 +1,24 @@
+{
+  "name": "@rs/gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API gateway: single entry point, JWT check, rate limiting, proxy to services",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch-path=src --watch-path=app.js --watch-path=server.js --watch-path=../shared/src server.js",
+    "start": "node server.js",
+    "test": "jest"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "setupFiles": [
+      "<rootDir>/tests/setupEnv.js"
+    ]
+  },
+  "dependencies": {
+    "@rs/shared": "^1.0.0",
+    "axios": "^1.21.1",
+    "express": "^5.3.0",
+    "http-proxy-middleware": "^3.0.11"
+  }
+}

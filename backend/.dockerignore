@@ -1,0 +1,8 @@
+**/node_modules
+.env
+uploads
+coverage
+postman
+**/tests
+*.log
+demo-files

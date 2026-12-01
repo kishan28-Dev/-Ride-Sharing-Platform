@@ -1,0 +1,25 @@
+{
+  "name": "@rs/incident-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Incident service: tickets, SLA, timeline, AI priority, admin queue",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node --watch-path=src --watch-path=app.js --watch-path=server.js --watch-path=../../shared/src server.js",
+    "start": "node server.js",
+    "test": "jest"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testTimeout": 60000,
+    "setupFiles": [
+      "<rootDir>/tests/setupEnv.js"
+    ]
+  },
+  "dependencies": {
+    "@rs/shared": "^1.0.0",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.1",
+    "zod": "^4.6.7"
+  }
+}
